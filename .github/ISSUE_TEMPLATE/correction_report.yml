@@ -1,0 +1,65 @@
+name: 교정 오류 신고
+description: 잘못 고쳤거나, 고쳐야 할 곳을 놓쳤거나, 구분(오류·통일·권장)이 맞지 않을 때
+title: "[교정] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        신고해 주셔서 고맙습니다. 올리기 전에 **실명, 연락처, 주소, 주민등록번호, 기관 내부 정보 같은 개인정보와 비공개 정보는 지우거나 `○○`로 바꿔 주세요.** 이 이슈는 누구나 볼 수 있습니다.
+        문제가 드러나는 짧은 조각(한두 문장)이면 충분합니다. 문서 전체를 붙이지 마세요.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 어떤 문제인가요?
+      options:
+        - 잘못 고침(틀리지 않은 것을 고침)
+        - 놓침(고쳐야 할 것을 고치지 않음)
+        - 구분이 맞지 않음(예: 권장이어야 하는데 오류로 냄)
+        - 근거가 틀림
+        - 기타
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: 원문 조각
+      description: 문제가 된 부분이 들어 있는 짧은 글. 개인정보는 지워 주세요.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대한 결과
+      description: 어떻게 고쳐야(또는 그대로 둬야) 한다고 보시나요? 근거(규정 조항, 국립국어원 자료 등)가 있으면 함께 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제 결과
+      description: 스킬이 낸 수정 내역 표의 해당 줄이나 교정 결과
+    validations:
+      required: true
+  - type: dropdown
+    id: doc-type
+    attributes:
+      label: 문서 종류
+      options:
+        - 기안문
+        - 보도 자료
+        - 공고문
+        - 안내문
+        - 보고서
+        - 내부 규정·지침·조례(법령문)
+        - 기타·모름
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 사용 환경
+      description: 예) Claude Code 플러그인 1.0.0 / claude.ai / Codex, matchum 함께 사용 여부
+    validations:
+      required: true

@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Python 3.9 빌드는 Ubuntu 24.04까지만 있다(macOS 기본 python3가 3.9라 계속 검사한다).
+        include:
+          - python-version: "3.9"
+            os: ubuntu-24.04
+          - python-version: "3.11"
+            os: ubuntu-latest
+          - python-version: "3.13"
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.4.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      # matchum이 없으므로 연동 약속 테스트는 건너뜀
+      - name: Run tests
+        run: python3 -m unittest discover -s tests
+
+  contract:
+    name: contract (with matchum)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          path: gongmoon
+      - uses: actions/checkout@v4.2.2
+        with:
+          repository: mimirlog/matchum
+          path: matchum
+      - uses: actions/setup-python@v5.4.0
+        with:
+          python-version: "3.13"
+      - name: Run tests with matchum
+        working-directory: gongmoon
+        env:
+          MATCHUM_DIR: ${{ github.workspace }}/matchum/plugins/matchum/skills/matchum
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m unittest discover -v -s tests 2>&1 | tee test.log
+          # 약속 테스트가 건너뛰어졌으면 실패로 본다
+          if grep -q "matchum을 찾지 못함" test.log; then
+            echo "::error::matchum 연동 약속 테스트가 실행되지 않았습니다"
+            exit 1
+          fi

@@ -1,0 +1,14 @@
+# 원본 책 PDF와 사용자가 만드는 참고 자료(저작권 문제로 커밋하지 않음)
+*.pdf
+plugins/gongmoon/skills/gongmoon/references/local/
+
+# 빌드 결과
+dist/
+*.skill
+
+# 기타
+__pycache__/
+.DS_Store
+
+# 작업 인수인계 메모(로컬 경로 포함)
+docs/handoffs/

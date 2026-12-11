@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.4.0
+        with:
+          python-version: "3.13"
+      - name: Run tests
+        run: python3 -m unittest discover -s tests
+      # 공개 배포본에는 references/local/(책 내용)을 넣지 않는다
+      - name: Build .skill
+        run: python3 scripts/package_skill.py --no-local
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/gongmoon.skill --clobber
+          else
+            gh release create "$TAG" dist/gongmoon.skill --title "$TAG" --generate-notes
+          fi

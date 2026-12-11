@@ -1,0 +1,38 @@
+name: 버그 신고
+description: 스크립트 오류, 설치 문제, 파일을 읽지 못함 등 교정 내용이 아닌 문제
+title: "[버그] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        교정 결과가 틀린 경우는 "교정 오류 신고" 양식을 써 주세요.
+        로그나 문서 조각에 들어 있는 **개인정보와 로컬 경로(사용자 이름 등)는 지워 주세요.** 비공개 문서 파일은 올리지 마세요.
+  - type: textarea
+    id: what
+    attributes:
+      label: 무슨 일이 있었나요?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 방법
+      description: 실행한 명령이나 요청 문장, 파일 형식(.hwp·.hwpx·.docx·.pdf 등)
+      placeholder: |
+        1. python3 plugins/gongmoon/skills/gongmoon/scripts/check.py 예문.md --type 기안문
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 오류 메시지
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: 사용 환경
+      description: 예) macOS 15, Python 3.12, Claude Code 플러그인 1.0.0
+    validations:
+      required: true

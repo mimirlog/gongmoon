@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 보안 문제 신고
+    url: https://github.com/mimirlog/gongmoon/security/advisories/new
+    about: 보안 문제는 공개 이슈 대신 비공개 취약점 신고로 알려 주세요.
+  - name: 맞춤법·띄어쓰기·문장 부호 문제
+    url: https://github.com/mimirlog/matchum/issues
+    about: 어문 규범 점검은 matchum 스킬이 맡습니다. matchum과 함께 쓸 때 맞춤법 쪽 오류는 그 저장소에 알려 주세요.

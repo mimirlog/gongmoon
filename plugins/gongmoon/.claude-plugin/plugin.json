@@ -1,0 +1,11 @@
+{
+  "name": "gongmoon",
+  "version": "1.0.0",
+  "description": "기안문·보도 자료·공고문·안내문·보고서·내부 규정을 공공언어 기준과 공문서 작성 규정에 맞춰 교정하고 작성한다(한글·워드·PDF 파일 지원).",
+  "author": {
+    "name": "mimirlog"
+  },
+  "repository": "https://github.com/mimirlog/gongmoon",
+  "license": "MIT",
+  "keywords": ["korean", "public language", "official documents", "proofreading", "공공언어", "공문서", "기안문", "보도 자료"]
+}

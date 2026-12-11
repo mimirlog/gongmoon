@@ -1,0 +1,17 @@
+{
+  "name": "gongmoon",
+  "owner": {
+    "name": "mimirlog"
+  },
+  "metadata": {
+    "description": "공공언어 바로 쓰기 기준으로 공문서를 교정하는 Claude·Codex 스킬"
+  },
+  "plugins": [
+    {
+      "name": "gongmoon",
+      "source": "./plugins/gongmoon",
+      "description": "기안문·보도 자료·공고문·안내문·보고서·내부 규정을 공공언어 기준과 공문서 작성 규정에 맞춰 교정하고 작성한다(한글·워드·PDF 파일 지원).",
+      "version": "1.0.0"
+    }
+  ]
+}

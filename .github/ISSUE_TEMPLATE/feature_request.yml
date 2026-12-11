@@ -1,0 +1,23 @@
+name: 기능 제안
+description: 새 문서 종류, 점검 규칙, 서식 등 제안
+title: "[제안] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 어떤 문제를 풀고 싶나요?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 제안하는 방법
+      description: 점검 규칙이면 잡아야 할 예와 잡으면 안 되는 예를 직접 지어 함께 적어 주세요. 책이나 실제 공문의 원문은 붙이지 마세요.
+    validations:
+      required: true
+  - type: textarea
+    id: basis
+    attributes:
+      label: 근거
+      description: 법령 조항, 국립국어원 자료 등(쪽수나 조항 번호)
